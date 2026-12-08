@@ -1,31 +1,49 @@
 # Diamond Hotel · Ota
 
-Ultra-modern, responsive booking website for **Diamond Hotel** in Ota, Ogun State, Nigeria.
+A responsive, static booking website for Diamond Hotel in Ota, Ogun State, Nigeria.
 
 ## Features
 
-- Full-bleed hero with smooth scroll to rooms and a sticky header with a live selected rooms badge
-- 8 rooms across Standard, Deluxe, Executive and Presidential/Royal Suite categories
-- Category filter tabs: All Rooms, Standard, Deluxe, Executive, Presidential/Royal Suite
-- Interactive photo carousel on every room card with arrows, swipe and drag support, pagination dots, counter and photo labels (4 angles per room)
-- Room quantity steppers plus check-in and check-out date pickers with automatic nights and subtotal calculation
-- Live booking summary with editable quantities and dates, remove controls and a grand total in Nigerian Naira
-- Guest information form with validation for name, email and phone
-- Direct WhatsApp booking to +1 (301) 305-4910 via `https://wa.me/13013054910?text=...` using the exact reservation message format, with a live message preview
+- Sticky navigation, live room count, and a full-bleed hero
+- Eight example room types with category filters and four-slide galleries
+- Carousel arrows, pagination, keyboard controls, and touch or drag support
+- Per-room dates and quantities, calendar-day night counts, and a live booking summary in Nigerian Naira
+- Guest detail validation and a preformatted WhatsApp message to +1 (301) 305-4910
+- Responsive layouts, locally hosted fonts, reduced-motion support, and accessible form labels
+
+## Before launch
+
+The room names, prices, capacities, sizes, amenities, and descriptions are **sample content**, not confirmed hotel information. Update the `ROOMS` array in `app.js` with the hotel's actual details and rates.
+
+The images are **AI-generated illustrations**, not photographs of Diamond Hotel. Several gallery slides are crops of an illustration rather than separate camera angles. Replace the files in `assets/` with licensed, verified hotel photography, including three or four distinct views for each room, before publishing.
+
+This is a client-side enquiry flow, not a reservation or payment system. WhatsApp opens with a draft message for the guest to send; the hotel must confirm availability, rates, and the reservation.
 
 ## Run locally
+
+No build step or runtime dependencies are needed. From the project directory, run:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000
+Open http://localhost:8000. Any static file server can host the site.
 
-No build step or dependencies are required. Open `index.html` directly or serve the folder with any static server.
+## Tests
+
+With Node.js 18 or newer installed:
+
+```bash
+npm install
+npm test
+```
+
+The test dependency is only needed for development, not for running the website.
 
 ## Structure
 
 - `index.html` - page structure and content
-- `styles.css` - design system, layout and animations
-- `app.js` - rooms data, carousels, booking state and WhatsApp integration
-- `assets/` - hotel photography
+- `styles.css` - layout, design system, and animations
+- `app.js` - example rooms, galleries, booking state, and WhatsApp integration
+- `assets/` - illustrative images and locally hosted fonts
+- `tests/` - booking and validation regression tests

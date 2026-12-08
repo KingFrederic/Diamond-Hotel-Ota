@@ -20,12 +20,12 @@ const ROOMS = [
     size: "28 sqm",
     bed: "Queen bed",
     desc: "A calm, well lit room with warm neutrals, crisp linen and everything you need for a comfortable stay.",
-    amenities: ["wifi", "ac", "tv", "breakfast"],
+    amenities: ["wifi", "ac", "tv", "desk", "breakfast"],
     images: [
       { src: "assets/standard-classic-1.jpg", label: "Bedroom view" },
-      { src: "assets/standard-classic-2.jpg", label: "Window view" },
-      { src: "assets/standard-classic-3.jpg", label: "Bed detail" },
-      { src: "assets/standard-classic-4.jpg", label: "Bathroom" }
+      { src: "assets/standard-classic-2.jpg", label: "Window side" },
+      { src: "assets/standard-classic-3.jpg", label: "Room view" },
+      { src: "assets/standard-classic-4.jpg", label: "Bed detail" }
     ]
   },
   {
@@ -37,12 +37,12 @@ const ROOMS = [
     size: "32 sqm",
     bed: "Two single beds",
     desc: "Perfect for colleagues or friends travelling together, with two neatly made beds and generous space.",
-    amenities: ["wifi", "ac", "tv", "desk"],
+    amenities: ["wifi", "ac", "tv", "desk", "breakfast"],
     images: [
       { src: "assets/standard-twin-1.jpg", label: "Twin beds" },
-      { src: "assets/standard-twin-2.jpg", label: "Room view" },
-      { src: "assets/standard-twin-3.jpg", label: "Bed detail" },
-      { src: "assets/standard-twin-4.jpg", label: "Window view" }
+      { src: "assets/standard-twin-2.jpg", label: "Window side" },
+      { src: "assets/standard-twin-3.jpg", label: "Desk side" },
+      { src: "assets/standard-twin-4.jpg", label: "Room detail" }
     ]
   },
   {
@@ -57,9 +57,9 @@ const ROOMS = [
     amenities: ["wifi", "ac", "tv", "desk", "breakfast"],
     images: [
       { src: "assets/deluxe-king-1.jpg", label: "King bedroom" },
-      { src: "assets/deluxe-king-2.jpg", label: "Bed view" },
-      { src: "assets/deluxe-king-3.jpg", label: "Lounge corner" },
-      { src: "assets/deluxe-king-4.jpg", label: "Bathroom" }
+      { src: "assets/deluxe-king-2.jpg", label: "Window side" },
+      { src: "assets/deluxe-king-3.jpg", label: "Bedside view" },
+      { src: "assets/deluxe-king-4.jpg", label: "Room detail" }
     ]
   },
   {
@@ -74,9 +74,9 @@ const ROOMS = [
     amenities: ["wifi", "ac", "tv", "desk", "breakfast"],
     images: [
       { src: "assets/deluxe-queen-1.jpg", label: "Queen bedroom" },
-      { src: "assets/deluxe-queen-2.jpg", label: "Window view" },
-      { src: "assets/deluxe-queen-3.jpg", label: "Reading corner" },
-      { src: "assets/deluxe-queen-4.jpg", label: "Bathroom" }
+      { src: "assets/deluxe-queen-2.jpg", label: "Window side" },
+      { src: "assets/deluxe-queen-3.jpg", label: "Bedside view" },
+      { src: "assets/deluxe-queen-4.jpg", label: "Room detail" }
     ]
   },
   {
@@ -90,10 +90,10 @@ const ROOMS = [
     desc: "A separate lounge, a proper work desk and a king bedroom. Built for business stays and longer visits.",
     amenities: ["wifi", "ac", "tv", "desk", "breakfast"],
     images: [
-      { src: "assets/executive-suite-1.jpg", label: "Lounge view" },
+      { src: "assets/executive-suite-1.jpg", label: "Suite overview" },
       { src: "assets/executive-suite-2.jpg", label: "Living space" },
-      { src: "assets/executive-suite-3.jpg", label: "King bedroom" },
-      { src: "assets/executive-suite-4.jpg", label: "Bathroom" }
+      { src: "assets/executive-suite-3.jpg", label: "Work area" },
+      { src: "assets/executive-suite-4.jpg", label: "Suite detail" }
     ]
   },
   {
@@ -107,10 +107,10 @@ const ROOMS = [
     desc: "Extra workspace, a meeting ready lounge and fast Wi-Fi throughout. Ideal for teams and executives.",
     amenities: ["wifi", "ac", "tv", "desk", "breakfast"],
     images: [
-      { src: "assets/executive-business-1.jpg", label: "Lounge view" },
+      { src: "assets/executive-business-1.jpg", label: "Work area" },
       { src: "assets/executive-business-2.jpg", label: "Living space" },
       { src: "assets/executive-business-3.jpg", label: "Bedroom view" },
-      { src: "assets/executive-business-4.jpg", label: "Bathroom" }
+      { src: "assets/executive-business-4.jpg", label: "Suite detail" }
     ]
   },
   {
@@ -124,10 +124,10 @@ const ROOMS = [
     desc: "Our signature suite with a grand bedroom, elegant lounge and marble bathroom. A stay to remember.",
     amenities: ["wifi", "ac", "tv", "desk", "breakfast"],
     images: [
-      { src: "assets/presidential-suite-1.jpg", label: "Master bedroom" },
+      { src: "assets/presidential-suite-1.jpg", label: "Suite overview" },
       { src: "assets/presidential-suite-2.jpg", label: "Suite view" },
       { src: "assets/presidential-suite-3.jpg", label: "Lounge view" },
-      { src: "assets/presidential-suite-4.jpg", label: "Bedroom detail" }
+      { src: "assets/presidential-suite-4.jpg", label: "Suite detail" }
     ]
   },
   {
@@ -141,10 +141,10 @@ const ROOMS = [
     desc: "The finest address in the house. Sweeping space, a private lounge and terrace views for grand occasions.",
     amenities: ["wifi", "ac", "tv", "desk", "breakfast"],
     images: [
-      { src: "assets/royal-suite-1.jpg", label: "Master bedroom" },
+      { src: "assets/royal-suite-1.jpg", label: "Lounge view" },
       { src: "assets/royal-suite-2.jpg", label: "Lounge view" },
-      { src: "assets/royal-suite-3.jpg", label: "Terrace view" },
-      { src: "assets/royal-suite-4.jpg", label: "Pool view" }
+      { src: "assets/royal-suite-3.jpg", label: "Bedroom view" },
+      { src: "assets/royal-suite-4.jpg", label: "Suite detail" }
     ]
   }
 ];
@@ -169,6 +169,7 @@ const floatingCount = $("#floatingCount");
 const floatingTotal = $("#floatingTotal");
 const waPreview = $("#waPreview");
 const toastEl = $("#toast");
+let bookingInView = false;
 
 function formatNaira(n) {
   return "₦" + Number(n).toLocaleString("en-NG");
@@ -181,25 +182,59 @@ function toISODate(date) {
   return `${y}-${m}-${d}`;
 }
 
-function todayPlus(days) {
-  const d = new Date();
-  d.setDate(d.getDate() + days);
-  return toISODate(d);
+function parseDate(value) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || "");
+  if (!match) return null;
+  const [, year, month, day] = match.map(Number);
+  const date = new Date(0);
+  date.setHours(0, 0, 0, 0);
+  date.setFullYear(year, month - 1, day);
+  if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return null;
+  return date;
 }
 
-function parseDate(value) {
-  if (!value) return null;
-  const parts = value.split("-").map(Number);
-  if (parts.length !== 3 || parts.some(Number.isNaN)) return null;
-  return new Date(parts[0], parts[1] - 1, parts[2]);
+function addDays(value, days) {
+  const date = parseDate(value);
+  if (!date) return "";
+  date.setDate(date.getDate() + days);
+  return toISODate(date);
+}
+
+function todayPlus(days) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Africa/Lagos", year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(new Date());
+  const part = (type) => parts.find((item) => item.type === type).value;
+  return addDays(`${part("year")}-${part("month")}-${part("day")}`, days);
 }
 
 function nightsBetween(checkIn, checkOut) {
   const a = parseDate(checkIn);
   const b = parseDate(checkOut);
   if (!a || !b) return 0;
-  const diff = Math.round((b - a) / 86400000);
-  return diff > 0 ? diff : 0;
+  const dayNumber = (date) => Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+  const nights = (dayNumber(b) - dayNumber(a)) / 86400000;
+  return nights > 0 ? nights : 0;
+}
+
+function stayDateError(entry) {
+  if (!parseDate(entry.checkIn) || !parseDate(entry.checkOut)) return "Please choose both check-in and check-out dates.";
+  if (entry.checkIn < todayPlus(0)) return "Check-in cannot be in the past.";
+  if (nightsBetween(entry.checkIn, entry.checkOut) <= 0) return "Check-out must be after check-in.";
+  return "";
+}
+
+function earliestCheckout(checkIn) {
+  const tomorrow = todayPlus(1);
+  const afterCheckIn = addDays(checkIn, 1);
+  return afterCheckIn && afterCheckIn > tomorrow ? afterCheckIn : tomorrow;
+}
+
+function updateCheckIn(entry, value) {
+  entry.checkIn = value;
+  if (parseDate(value) && (!entry.checkOut || entry.checkOut <= value)) {
+    entry.checkOut = addDays(value, 1);
+  }
 }
 
 function formatDate(value) {
@@ -220,7 +255,7 @@ function roomById(id) {
 }
 
 function lineSubtotal(room, entry) {
-  return room.price * entry.qty * nightsBetween(entry.checkIn, entry.checkOut);
+  return stayDateError(entry) ? 0 : room.price * entry.qty * nightsBetween(entry.checkIn, entry.checkOut);
 }
 
 function grandTotal() {
@@ -241,12 +276,12 @@ function totalSelectedRooms() {
 function renderRooms() {
   roomsGrid.innerHTML = ROOMS.map((room) => {
     const slides = room.images.map((img, i) => `
-      <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${room.images.length}: ${img.label}">
-        <img src="${img.src}" alt="${room.name}, ${img.label}" loading="lazy" draggable="false" />
+      <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${room.images.length}: ${img.label}" aria-hidden="${i !== 0}">
+        <img src="${img.src}" alt="Illustrative image for ${room.name}, ${img.label}" loading="lazy" draggable="false" />
         <span class="slide-label">${img.label}</span>
       </div>`).join("");
     const dots = room.images.map((_, i) =>
-      `<button class="carousel-dot${i === 0 ? " is-active" : ""}" data-dot="${i}" aria-label="Go to photo ${i + 1} of ${room.images.length}"></button>`
+      `<button class="carousel-dot${i === 0 ? " is-active" : ""}" data-dot="${i}" aria-label="Go to photo ${i + 1} of ${room.images.length}" aria-pressed="${i === 0}"></button>`
     ).join("");
     const pills = room.amenities.map((a) => `<span class="pill">${AMENITIES[a]}</span>`).join("");
 
@@ -262,12 +297,12 @@ function renderRooms() {
         <button class="carousel-btn next" data-next aria-label="Next photo">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
         </button>
-        <div class="carousel-dots" role="tablist" aria-label="Photo pagination">${dots}</div>
+        <div class="carousel-dots" role="group" aria-label="Photo pagination">${dots}</div>
       </div>
       <div class="room-body">
         <div class="room-top">
           <h3>${room.name}</h3>
-          <p class="room-meta">${room.guests} Guests<br />${room.size} · ${room.bed}</p>
+          <p class="room-meta">${room.guests} Guests<span class="meta-separator"> · </span><br />${room.size} · ${room.bed}</p>
         </div>
         <p class="room-desc">${room.desc}</p>
         <div class="amenity-pills">${pills}</div>
@@ -289,9 +324,9 @@ function renderRooms() {
           <div class="qty-row">
             <span class="qty-label">Rooms</span>
             <div class="qty-stepper" aria-label="Room quantity">
-              <button class="qty-btn" data-dec aria-label="Decrease quantity">−</button>
+              <button class="qty-btn" data-dec aria-label="Decrease ${room.name} quantity">−</button>
               <span class="qty-value" data-qty>1</span>
-              <button class="qty-btn" data-inc aria-label="Increase quantity">+</button>
+              <button class="qty-btn" data-inc aria-label="Increase ${room.name} quantity">+</button>
             </div>
           </div>
           <p class="date-error" data-date-error hidden></p>
@@ -319,6 +354,7 @@ function initCarousel(card) {
   const track = $(".carousel-track", carousel);
   const counter = $("[data-counter]", carousel);
   const dots = $$(".carousel-dot", carousel);
+  const slides = $$(".carousel-slide", carousel);
   const total = room.images.length;
   carouselState.set(roomId, { index: 0, total });
 
@@ -327,7 +363,11 @@ function initCarousel(card) {
     state.index = (index + total) % total;
     track.style.transform = `translateX(-${state.index * 100}%)`;
     counter.textContent = `${state.index + 1} / ${total}`;
-    dots.forEach((dot, i) => dot.classList.toggle("is-active", i === state.index));
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("is-active", i === state.index);
+      dot.setAttribute("aria-pressed", String(i === state.index));
+      slides[i].setAttribute("aria-hidden", String(i !== state.index));
+    });
   }
 
   $("[data-prev]", carousel).addEventListener("click", () => goTo(carouselState.get(roomId).index - 1));
@@ -340,6 +380,8 @@ function initCarousel(card) {
   let dragging = false;
 
   carousel.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("button") || (e.pointerType === "mouse" && e.button !== 0)) return;
+    if (carousel.setPointerCapture) carousel.setPointerCapture(e.pointerId);
     startX = e.clientX;
     deltaX = 0;
     dragging = true;
@@ -364,7 +406,7 @@ function initCarousel(card) {
   }
   carousel.addEventListener("pointerup", endDrag);
   carousel.addEventListener("pointercancel", endDrag);
-  carousel.addEventListener("pointerleave", endDrag);
+  carousel.addEventListener("lostpointercapture", endDrag);
 
   /* Keyboard support when carousel is focused */
   carousel.tabIndex = 0;
@@ -390,37 +432,7 @@ function initCardControls(card) {
   const selectBtn = $("[data-select]", card);
 
   function syncFromState() {
-    const entry = selection.get(roomId);
-    if (!entry) {
-      qtyEl.textContent = "1";
-      decBtn.disabled = true;
-      nightsEl.textContent = "Select this room to see your nights";
-      subtotalEl.textContent = "";
-      errorEl.hidden = true;
-      selectBtn.textContent = "Select Room";
-      selectBtn.classList.remove("is-selected");
-      card.classList.remove("is-selected");
-      return;
-    }
-    checkInInput.value = entry.checkIn;
-    checkOutInput.value = entry.checkOut;
-    qtyEl.textContent = String(entry.qty);
-    decBtn.disabled = entry.qty <= 1;
-    incBtn.disabled = entry.qty >= 10;
-    const nights = nightsBetween(entry.checkIn, entry.checkOut);
-    if (nights > 0) {
-      nightsEl.innerHTML = `<strong>${nights}</strong> ${nights === 1 ? "night" : "nights"}`;
-      subtotalEl.textContent = formatNaira(lineSubtotal(room, entry));
-      errorEl.hidden = true;
-    } else {
-      nightsEl.textContent = "Check-out must be after check-in";
-      subtotalEl.textContent = "";
-      errorEl.textContent = "Please choose a check-out date after your check-in date.";
-      errorEl.hidden = false;
-    }
-    selectBtn.textContent = "Selected · Tap to Remove";
-    selectBtn.classList.add("is-selected");
-    card.classList.add("is-selected");
+    syncCard(roomId);
   }
 
   function ensureEntry() {
@@ -461,12 +473,7 @@ function initCardControls(card) {
 
   checkInInput.addEventListener("change", () => {
     const entry = ensureEntry();
-    entry.checkIn = checkInInput.value;
-    if (entry.checkIn && (!entry.checkOut || entry.checkOut <= entry.checkIn)) {
-      const next = parseDate(entry.checkIn);
-      next.setDate(next.getDate() + 1);
-      entry.checkOut = toISODate(next);
-    }
+    updateCheckIn(entry, checkInInput.value);
     syncFromState();
     renderSummary();
   });
@@ -487,6 +494,7 @@ $("#filterBar").addEventListener("click", (e) => {
   $$(".filter-tab").forEach((t) => {
     t.classList.toggle("is-active", t === btn);
     t.setAttribute("aria-selected", t === btn ? "true" : "false");
+    t.tabIndex = t === btn ? 0 : -1;
   });
   const filter = btn.dataset.filter;
   let visible = 0;
@@ -498,29 +506,50 @@ $("#filterBar").addEventListener("click", (e) => {
   roomsEmpty.hidden = visible > 0;
 });
 
+$("#filterBar").addEventListener("keydown", (e) => {
+  const tabs = $$(".filter-tab");
+  const current = tabs.indexOf(e.target);
+  if (current < 0 || !["ArrowRight", "ArrowLeft", "Home", "End"].includes(e.key)) return;
+  e.preventDefault();
+  let next = current;
+  if (e.key === "ArrowRight") next = (current + 1) % tabs.length;
+  if (e.key === "ArrowLeft") next = (current - 1 + tabs.length) % tabs.length;
+  if (e.key === "Home") next = 0;
+  if (e.key === "End") next = tabs.length - 1;
+  tabs[next].focus();
+  tabs[next].click();
+});
+
 /* ---------- Booking summary ---------- */
 function renderSummary() {
+  const focused = document.activeElement;
+  const focusedId = focused && focused.closest(".summary-item")?.dataset.summaryId;
+  const focusedAction = focusedId && ["data-s-dec", "data-s-inc", "data-s-checkin", "data-s-checkout"]
+    .find((attribute) => focused.hasAttribute(attribute));
   const count = totalSelectedRooms();
+  const invalidDates = [...selection.values()].some((entry) => stayDateError(entry));
   const total = grandTotal();
 
   selectedCountBadge.textContent = String(count);
+  $("#headerBookingBadge").setAttribute("aria-label", `View your booking, ${count} ${count === 1 ? "room" : "rooms"} selected`);
   selectedCountBadge.classList.remove("pulse");
   void selectedCountBadge.offsetWidth;
   selectedCountBadge.classList.add("pulse");
 
   summaryCountEl.textContent = count === 1 ? "1 room" : `${count} rooms`;
   floatingCount.textContent = count === 1 ? "1 room selected" : `${count} rooms selected`;
-  floatingTotal.textContent = formatNaira(total);
-  floatingBar.hidden = count === 0;
+  floatingTotal.textContent = invalidDates ? "Check dates" : formatNaira(total);
+  floatingBar.hidden = count === 0 || bookingInView;
 
   summaryEmpty.style.display = count === 0 ? "grid" : "none";
   summaryTotalRow.hidden = count === 0;
-  grandTotalEl.textContent = formatNaira(total);
+  grandTotalEl.textContent = invalidDates ? "Check dates" : formatNaira(total);
 
   summaryList.innerHTML = "";
   selection.forEach((entry, id) => {
     const room = roomById(id);
     const nights = nightsBetween(entry.checkIn, entry.checkOut);
+    const dateError = stayDateError(entry);
     const item = document.createElement("div");
     item.className = "summary-item";
     item.dataset.summaryId = id;
@@ -536,23 +565,25 @@ function renderSummary() {
         <div class="control-field qty-wrap">
           <label>Rooms</label>
           <div class="qty-stepper">
-            <button class="qty-btn" data-s-dec aria-label="Decrease quantity">−</button>
+            <button class="qty-btn" data-s-dec aria-label="Decrease ${room.name} quantity" ${entry.qty <= 1 ? "disabled" : ""}>−</button>
             <span class="qty-value">${entry.qty}</span>
-            <button class="qty-btn" data-s-inc aria-label="Increase quantity">+</button>
+            <button class="qty-btn" data-s-inc aria-label="Increase ${room.name} quantity" ${entry.qty >= 10 ? "disabled" : ""}>+</button>
           </div>
         </div>
         <div class="control-field">
-          <label>Check-in</label>
-          <input type="date" data-s-checkin value="${entry.checkIn}" min="${todayPlus(0)}" />
+          <label for="summary-checkin-${id}">Check-in</label>
+          <input id="summary-checkin-${id}" type="date" data-s-checkin value="${entry.checkIn}" min="${todayPlus(0)}" aria-invalid="${Boolean(dateError)}" />
         </div>
         <div class="control-field">
-          <label>Check-out</label>
-          <input type="date" data-s-checkout value="${entry.checkOut}" min="${todayPlus(1)}" />
+          <label for="summary-checkout-${id}">Check-out</label>
+          <input id="summary-checkout-${id}" type="date" data-s-checkout value="${entry.checkOut}" min="${earliestCheckout(entry.checkIn)}" aria-invalid="${Boolean(dateError)}" />
         </div>
       </div>
       <div class="summary-meta">
-        <span>${formatDate(entry.checkIn)} to ${formatDate(entry.checkOut)} · <strong>${nights} ${nights === 1 ? "night" : "nights"}</strong> · x ${entry.qty}</span>
-        <span class="line-subtotal">${formatNaira(lineSubtotal(room, entry))}</span>
+        ${dateError
+          ? `<span class="summary-date-error">${dateError}</span><span class="line-subtotal">Check dates</span>`
+          : `<span>${formatDate(entry.checkIn)} to ${formatDate(entry.checkOut)} · <strong>${nights} ${nights === 1 ? "night" : "nights"}</strong> · x ${entry.qty}</span>
+             <span class="line-subtotal">${formatNaira(lineSubtotal(room, entry))}</span>`}
       </div>`;
 
     $("[data-remove]", item).addEventListener("click", () => {
@@ -572,12 +603,7 @@ function renderSummary() {
       renderSummary();
     });
     $("[data-s-checkin]", item).addEventListener("change", (e) => {
-      entry.checkIn = e.target.value;
-      if (entry.checkIn && (!entry.checkOut || entry.checkOut <= entry.checkIn)) {
-        const next = parseDate(entry.checkIn);
-        next.setDate(next.getDate() + 1);
-        entry.checkOut = toISODate(next);
-      }
+      updateCheckIn(entry, e.target.value);
       syncCard(id);
       renderSummary();
     });
@@ -591,6 +617,10 @@ function renderSummary() {
   });
 
   updateWhatsAppPreview();
+  if (focusedId && focusedAction) {
+    const target = $(`[data-summary-id="${focusedId}"] [${focusedAction}]`, summaryList);
+    if (target && !target.disabled) target.focus({ preventScroll: true });
+  }
 }
 
 function syncCard(roomId) {
@@ -608,12 +638,18 @@ function syncCard(roomId) {
   const errorEl = $("[data-date-error]", card);
   const selectBtn = $("[data-select]", card);
 
+  checkInInput.min = todayPlus(0);
+  checkOutInput.min = earliestCheckout(entry ? entry.checkIn : checkInInput.value);
   if (!entry) {
     qtyEl.textContent = "1";
     decBtn.disabled = true;
+    incBtn.disabled = false;
     nightsEl.textContent = "Select this room to see your nights";
     subtotalEl.textContent = "";
+    errorEl.textContent = "";
     errorEl.hidden = true;
+    checkInInput.removeAttribute("aria-invalid");
+    checkOutInput.removeAttribute("aria-invalid");
     selectBtn.textContent = "Select Room";
     selectBtn.classList.remove("is-selected");
     card.classList.remove("is-selected");
@@ -624,14 +660,18 @@ function syncCard(roomId) {
   qtyEl.textContent = String(entry.qty);
   decBtn.disabled = entry.qty <= 1;
   incBtn.disabled = entry.qty >= 10;
-  const nights = nightsBetween(entry.checkIn, entry.checkOut);
-  if (nights > 0) {
+  const error = stayDateError(entry);
+  checkInInput.setAttribute("aria-invalid", String(Boolean(error)));
+  checkOutInput.setAttribute("aria-invalid", String(Boolean(error)));
+  if (!error) {
+    const nights = nightsBetween(entry.checkIn, entry.checkOut);
     nightsEl.innerHTML = `<strong>${nights}</strong> ${nights === 1 ? "night" : "nights"}`;
     subtotalEl.textContent = formatNaira(lineSubtotal(room, entry));
     errorEl.hidden = true;
   } else {
-    nightsEl.textContent = "Check-out must be after check-in";
+    nightsEl.textContent = "Please check your dates";
     subtotalEl.textContent = "";
+    errorEl.textContent = error;
     errorEl.hidden = false;
   }
   selectBtn.textContent = "Selected · Tap to Remove";
@@ -649,8 +689,7 @@ function guestValues() {
   };
 }
 
-function buildWhatsAppMessage() {
-  const guest = guestValues();
+function buildWhatsAppMessage(guest = guestValues()) {
   const lines = [];
   lines.push("*NEW RESERVATION - DIAMOND HOTEL (OTA, OGUN STATE)*");
   lines.push("");
@@ -680,30 +719,27 @@ function updateWhatsAppPreview() {
     waPreview.textContent = "Select a room to preview your message.";
     return;
   }
+  if ([...selection.values()].some((entry) => stayDateError(entry))) {
+    waPreview.textContent = "Choose valid dates for every room to preview your message.";
+    return;
+  }
   const guest = guestValues();
-  const previewGuest = {
+  waPreview.textContent = buildWhatsAppMessage({
     name: guest.name || "[Guest Full Name]",
     email: guest.email || "[Guest Email]",
     phone: guest.phone || "[Guest Phone]",
     requests: guest.requests || "None"
-  };
-  const savedName = $("#guestName").value;
-  const savedEmail = $("#guestEmail").value;
-  const savedPhone = $("#guestPhone").value;
-  const savedRequests = $("#guestRequests").value;
-  $("#guestName").value = previewGuest.name;
-  $("#guestEmail").value = previewGuest.email;
-  $("#guestPhone").value = previewGuest.phone;
-  $("#guestRequests").value = previewGuest.requests === "None" ? "" : previewGuest.requests;
-  waPreview.textContent = buildWhatsAppMessage();
-  $("#guestName").value = savedName;
-  $("#guestEmail").value = savedEmail;
-  $("#guestPhone").value = savedPhone;
-  $("#guestRequests").value = savedRequests;
+  });
 }
 
+const guestErrorIds = { guestName: "errorName", guestEmail: "errorEmail", guestPhone: "errorPhone" };
 ["guestName", "guestEmail", "guestPhone", "guestRequests"].forEach((id) => {
-  $("#" + id).addEventListener("input", updateWhatsAppPreview);
+  $("#" + id).addEventListener("input", () => {
+    updateWhatsAppPreview();
+    if (guestErrorIds[id] && $("#" + id).classList.contains("has-error")) {
+      setFieldError(id, guestErrorIds[id], false);
+    }
+  });
 });
 
 /* ---------- Guest form validation + WhatsApp submit ---------- */
@@ -718,11 +754,11 @@ function setFieldError(inputId, errorId, hasError) {
 
 function validateGuestForm() {
   const guest = guestValues();
-  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(guest.email);
+  const emailOk = $("#guestEmail").validity.valid && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(guest.email);
   const phoneDigits = guest.phone.replace(/\D/g, "");
   const phoneOk = phoneDigits.length >= 7 && phoneDigits.length <= 15;
 
-  const nameOk = setFieldError("guestName", "errorName", guest.name.length < 3);
+  const nameOk = setFieldError("guestName", "errorName", guest.name.length === 0);
   const emailValid = setFieldError("guestEmail", "errorEmail", !emailOk);
   const phoneValid = setFieldError("guestPhone", "errorPhone", !phoneOk);
   return nameOk && emailValid && phoneValid;
@@ -740,12 +776,9 @@ $("#guestForm").addEventListener("submit", (e) => {
     return;
   }
 
-  let invalidDates = false;
-  selection.forEach((entry) => {
-    if (nightsBetween(entry.checkIn, entry.checkOut) <= 0) invalidDates = true;
-  });
+  const invalidDates = [...selection.values()].some((entry) => stayDateError(entry));
   if (invalidDates) {
-    formError.textContent = "One or more rooms have invalid dates. Please make sure every check-out date is after its check-in date.";
+    formError.textContent = "One or more rooms have invalid dates. Please choose a current or future check-in and a later check-out.";
     formError.hidden = false;
     showToast("Please fix your dates before booking.");
     return;
@@ -781,17 +814,38 @@ menuToggle.addEventListener("click", () => {
 $$(".main-nav a").forEach((link) => link.addEventListener("click", () => {
   mainNav.classList.remove("is-open");
   menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", "Open menu");
 }));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && mainNav.classList.contains("is-open")) {
+    mainNav.classList.remove("is-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open menu");
+    menuToggle.focus();
+  }
+});
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("is-visible");
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-$$(".reveal").forEach((el) => observer.observe(el));
+if ("IntersectionObserver" in window) {
+  const bookingObserver = new IntersectionObserver(([entry]) => {
+    bookingInView = entry.isIntersecting;
+    floatingBar.hidden = totalSelectedRooms() === 0 || bookingInView;
+  }, { threshold: 0, rootMargin: "-80px 0px 0px 0px" });
+  bookingObserver.observe($("#booking"));
+}
+
+const reducedMotion = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if ("IntersectionObserver" in window && !reducedMotion) {
+  document.documentElement.classList.add("js-animate");
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  $$(".reveal").forEach((el) => observer.observe(el));
+}
 
 $("#year").textContent = String(new Date().getFullYear());
 

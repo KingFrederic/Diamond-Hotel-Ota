@@ -1,4 +1,14 @@
 /* Diamond Hotel · Ota - minimalist editorial system */
+@font-face{font-family:"Fraunces";src:url("assets/fonts/fraunces-latin-500-normal.woff2") format("woff2");font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("assets/fonts/fraunces-latin-600-normal.woff2") format("woff2");font-style:normal;font-weight:600;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("assets/fonts/fraunces-latin-700-normal.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("assets/fonts/fraunces-latin-600-italic.woff2") format("woff2");font-style:italic;font-weight:600;font-display:swap}
+@font-face{font-family:"Inter";src:url("assets/fonts/inter-latin-400-normal.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url("assets/fonts/inter-latin-500-normal.woff2") format("woff2");font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:"Inter";src:url("assets/fonts/inter-latin-600-normal.woff2") format("woff2");font-style:normal;font-weight:600;font-display:swap}
+@font-face{font-family:"Inter";src:url("assets/fonts/inter-latin-700-normal.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:"Inter";src:url("assets/fonts/inter-latin-800-normal.woff2") format("woff2");font-style:normal;font-weight:800;font-display:swap}
+
 :root{
   --ink:#111110;
   --ink-soft:#2a2926;
@@ -9,9 +19,9 @@
   --line-light:rgba(255,255,255,.22);
   --muted:#6f675c;
   --gold:#b08d57;
-  --gold-dark:#8f6f3f;
-  --green:#1faa55;
-  --green-dark:#128a42;
+  --gold-dark:#77582d;
+  --green:#087a3d;
+  --green-dark:#05652f;
   --danger:#b3261e;
   --radius:18px;
   --radius-lg:26px;
@@ -21,6 +31,7 @@
   --font-body:"Inter",system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none !important}
 html{scroll-behavior:smooth;scroll-padding-top:92px}
 body{font-family:var(--font-body);background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}
@@ -36,9 +47,8 @@ input,textarea{font:inherit}
 .eyebrow.dark{color:var(--gold-dark)}
 h1,h2,h3{font-family:var(--font-display);line-height:1.02;letter-spacing:-.01em}
 h2{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:600}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
-.reveal.is-visible{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.js-animate .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.js-animate .reveal.is-visible{opacity:1;transform:none}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:999px;font-weight:700;font-size:.95rem;transition:transform .25s ease,background .25s ease,color .25s ease,box-shadow .25s ease;white-space:nowrap}
@@ -52,7 +62,7 @@ h2{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:600}
 .btn-dark{background:var(--ink);color:#fff}
 .btn-dark:hover{background:var(--ink-soft)}
 .btn-small{padding:11px 20px;font-size:.88rem}
-.btn-whatsapp{background:var(--green);color:#fff;width:100%;justify-content:center;padding:18px 24px;font-size:1rem;box-shadow:0 16px 36px rgba(31,170,85,.32)}
+.btn-whatsapp{background:var(--green);color:#fff;width:100%;justify-content:center;padding:18px 18px;font-size:1rem;white-space:normal;text-align:center;box-shadow:0 16px 36px rgba(31,170,85,.32)}
 .btn-whatsapp:hover{background:var(--green-dark)}
 .btn-whatsapp:disabled{background:#9db8a8;box-shadow:none;cursor:not-allowed;transform:none}
 .text-link{display:inline-flex;align-items:center;gap:8px;font-weight:700;border-bottom:2px solid var(--ink);padding-bottom:3px;margin-top:26px}
@@ -77,7 +87,7 @@ h2{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:600}
 .header-actions{display:flex;align-items:center;gap:12px}
 .booking-badge{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);border:1px solid var(--line-light);color:#fff;border-radius:999px;padding:9px 10px 9px 18px;font-weight:700;font-size:.88rem;backdrop-filter:blur(10px);transition:background .3s ease,color .3s ease,border-color .3s ease}
 .site-header.is-scrolled .booking-badge{background:var(--ink);border-color:var(--ink);color:#fff}
-.booking-badge:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.booking-badge:hover{background:var(--gold-dark);border-color:var(--gold-dark);color:#fff}
 .badge-count{display:grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:999px;background:#fff;color:var(--ink);font-weight:800;font-size:.9rem}
 .badge-count.pulse{animation:pulse .45s ease}
 @keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
@@ -100,6 +110,7 @@ h2{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:600}
 .hero-stats div{padding:18px 30px 4px 0;margin-right:30px}
 .hero-stats dt{font-family:var(--font-display);font-size:1.9rem;font-weight:600}
 .hero-stats dd{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.hero-disclaimer{margin-top:20px;font-size:.75rem;color:rgba(255,255,255,.72);max-width:60ch}
 .scroll-hint{position:absolute;right:4vw;bottom:34px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.68rem;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.8)}
 .scroll-hint svg{animation:bob 2s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
@@ -129,6 +140,7 @@ h2{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:600}
 .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:36px;flex-wrap:wrap}
 .section-head h2{margin-top:14px}
 .section-note{max-width:380px;color:var(--muted)}
+.content-note{max-width:75ch;margin:-10px 0 24px;padding:12px 16px;border-left:3px solid var(--gold);color:var(--muted);background:rgba(255,255,255,.42);font-size:.84rem;line-height:1.55}
 .filter-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}
 .filter-tab{padding:12px 22px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.55);font-weight:700;font-size:.9rem;transition:all .25s ease}
 .filter-tab:hover{border-color:var(--ink)}
@@ -140,7 +152,8 @@ h2{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:600}
 .room-card.is-selected{outline:2px solid var(--gold);outline-offset:3px}
 
 /* Carousel */
-.carousel{position:relative;aspect-ratio:4/3;overflow:hidden;background:#ddd;touch-action:pan-y;user-select:none}
+.carousel{position:relative;aspect-ratio:4/3;overflow:hidden;background:#ddd;touch-action:pan-y;user-select:none;cursor:grab}
+.carousel:active{cursor:grabbing}
 .carousel-track{display:flex;height:100%;transition:transform .55s cubic-bezier(.22,1,.36,1)}
 .carousel-slide{min-width:100%;height:100%;position:relative}
 .carousel-slide img{width:100%;height:100%;object-fit:cover;pointer-events:none}
@@ -150,16 +163,19 @@ h2{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:600}
 .carousel-btn.prev{left:12px}
 .carousel-btn.next{right:12px}
 .carousel-counter{position:absolute;top:14px;right:14px;background:rgba(17,17,16,.62);color:#fff;font-size:.75rem;font-weight:800;padding:5px 11px;border-radius:999px;backdrop-filter:blur(8px);z-index:3}
-.carousel-dots{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:7px;z-index:3}
-.carousel-dot{width:8px;height:8px;border-radius:999px;background:rgba(255,255,255,.55);transition:all .3s ease;padding:0}
-.carousel-dot.is-active{width:26px;background:#fff}
+.carousel-dots{position:absolute;right:8px;bottom:8px;display:flex;gap:0;z-index:3}
+.carousel-dot{width:25px;height:32px;display:grid;place-items:center;padding:0}
+.carousel-dot::before{content:"";display:block;width:8px;height:8px;border-radius:999px;background:rgba(255,255,255,.65);transition:width .3s ease,background .3s ease}
+.carousel-dot.is-active::before{width:20px;background:#fff}
 .category-badge{position:absolute;top:14px;left:14px;background:#fff;color:var(--ink);font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:7px 13px;border-radius:999px;z-index:3;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 
 /* Card body */
 .room-body{padding:24px;display:flex;flex-direction:column;gap:14px;flex:1}
-.room-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.room-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;min-width:0}
+.room-top h3{min-width:0}
 .room-body h3{font-size:1.55rem;font-weight:600}
-.room-meta{font-size:.82rem;color:var(--muted);font-weight:600;white-space:nowrap;text-align:right}
+.meta-separator{display:none}
+.room-meta{font-size:.82rem;color:var(--muted);font-weight:600;text-align:right}
 .room-desc{color:var(--muted);font-size:.94rem}
 .amenity-pills{display:flex;flex-wrap:wrap;gap:7px}
 .pill{font-size:.72rem;font-weight:700;padding:6px 11px;border-radius:999px;background:var(--paper-2);border:1px solid var(--line);color:var(--ink-soft)}
@@ -167,10 +183,10 @@ h2{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:600}
 .price-row .amount{font-family:var(--font-display);font-size:1.7rem;font-weight:700}
 .price-row .per{color:var(--muted);font-size:.85rem;font-weight:600}
 .booking-controls{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:12px}
-.date-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.control-field{display:grid;gap:5px}
+.date-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.control-field{display:grid;gap:5px;min-width:0}
 .control-field label{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.control-field input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:.88rem;color:var(--ink)}
+.control-field input{width:100%;min-width:0;padding:10px 8px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:.88rem;color:var(--ink)}
 .control-field input:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(176,141,87,.18)}
 .qty-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .qty-label{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
@@ -184,18 +200,18 @@ h2{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:600}
 .nights-line .subtotal{font-family:var(--font-display);font-size:1.15rem;color:var(--ink);font-weight:700}
 .date-error{font-size:.8rem;color:var(--danger);font-weight:600}
 .select-btn{width:100%;justify-content:center;padding:15px}
-.select-btn.is-selected{background:var(--gold);color:#fff}
-.select-btn.is-selected:hover{background:var(--gold-dark)}
+.select-btn.is-selected{background:var(--gold-dark);color:#fff}
+.select-btn.is-selected:hover{background:#5e431f}
 .rooms-empty{text-align:center;color:var(--muted);padding:50px 0}
 
 /* Booking */
 .booking-section{background:var(--ink);color:var(--paper)}
 .booking-section .eyebrow.dark{color:#d8b978}
 .booking-section .section-note{color:rgba(247,243,236,.65)}
-.booking-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start}
-.summary-card,.guest-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius-lg);padding:30px;backdrop-filter:blur(14px)}
+.booking-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:26px;align-items:start}
+.summary-card,.guest-card{min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius-lg);padding:30px;backdrop-filter:blur(14px)}
 .summary-card h3,.guest-card h3{font-size:1.6rem;margin-bottom:8px}
-.summary-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}
+.summary-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
 .summary-count{font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.12);padding:7px 14px;border-radius:999px}
 .summary-list{display:grid;gap:14px}
 .summary-item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:18px;display:grid;gap:12px}
@@ -204,7 +220,7 @@ h2{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:600}
 .summary-item-head p{font-size:.8rem;color:rgba(247,243,236,.65);font-weight:600}
 .remove-btn{font-size:.8rem;font-weight:700;color:#ffb4ae;border:1px solid rgba(255,180,174,.4);padding:7px 13px;border-radius:999px;white-space:nowrap;transition:all .2s ease}
 .remove-btn:hover{background:rgba(179,38,30,.25);color:#fff}
-.summary-controls{display:grid;grid-template-columns:auto 1fr 1fr;gap:10px;align-items:end}
+.summary-controls{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));gap:10px;align-items:end}
 .summary-controls .control-field label{color:rgba(247,243,236,.6)}
 .summary-controls .control-field input{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff;color-scheme:dark}
 .summary-controls .qty-stepper{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
@@ -212,6 +228,7 @@ h2{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:600}
 .summary-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:.88rem;color:rgba(247,243,236,.75)}
 .summary-meta strong{color:#fff}
 .summary-meta .line-subtotal{font-family:var(--font-display);font-size:1.25rem;color:#e8cf9f;font-weight:700}
+.summary-date-error{color:#ffb4ae;font-size:.82rem;font-weight:600}
 .summary-empty{text-align:center;padding:36px 16px;color:rgba(247,243,236,.75);display:grid;justify-items:center;gap:10px}
 .summary-empty svg{opacity:.6}
 .summary-empty p{max-width:36ch}
@@ -233,7 +250,8 @@ h2{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:600}
 .field input.has-error{border-color:#ff9d97;background:rgba(179,38,30,.18)}
 .field-error{font-size:.82rem;color:#ffb4ae;font-weight:600}
 .form-error{background:rgba(179,38,30,.22);border:1px solid rgba(255,157,151,.5);color:#ffd9d6;padding:13px 16px;border-radius:12px;font-size:.9rem;font-weight:600}
-.form-note{text-align:center;font-size:.82rem;color:rgba(247,243,236,.55)}
+.form-note{text-align:center;font-size:.82rem;color:rgba(247,243,236,.65)}
+.booking-disclaimer{color:rgba(247,243,236,.7);font-size:.8rem;line-height:1.5}
 
 /* Footer */
 .site-footer{background:#0b0b0a;color:var(--paper);padding:70px 0 0}
@@ -250,14 +268,14 @@ h2{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:600}
 .floating-bar div{display:grid;line-height:1.2}
 .floating-bar span{font-size:.75rem;color:rgba(255,255,255,.7);font-weight:700}
 .floating-bar strong{font-family:var(--font-display);font-size:1.2rem;color:#e8cf9f}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:110;background:var(--ink);color:#fff;padding:14px 24px;border-radius:999px;font-weight:700;font-size:.9rem;box-shadow:var(--shadow);animation:toastIn .35s ease}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:110;width:max-content;max-width:calc(100vw - 32px);text-align:center;background:var(--ink);color:#fff;padding:14px 24px;border-radius:999px;font-weight:700;font-size:.9rem;box-shadow:var(--shadow);animation:toastIn .35s ease}
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
 
 /* Responsive */
 @media (max-width:1024px){
   .rooms-grid{grid-template-columns:repeat(2,1fr)}
   .overview-grid{grid-template-columns:1fr;gap:44px}
-  .booking-grid{grid-template-columns:1fr}
+  .booking-grid{grid-template-columns:minmax(0,1fr)}
   .footer-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:768px){
@@ -273,7 +291,7 @@ h2{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:600}
   .hero-content{padding-top:120px}
   .scroll-hint{display:none}
   .hero-stats div{margin-right:18px;padding-right:18px}
-  .summary-controls{grid-template-columns:1fr 1fr}
+  .summary-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
   .summary-controls .qty-wrap{grid-column:1/-1}
 }
 @media (max-width:560px){
@@ -282,9 +300,43 @@ h2{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:600}
   .overview-gallery img{height:100px}
   .overview-main img{height:300px}
   .feature-list li{grid-template-columns:1fr;gap:2px}
-  .date-row{grid-template-columns:1fr 1fr}
+  .date-row{grid-template-columns:repeat(2,minmax(0,1fr))}
   .summary-card,.guest-card{padding:22px}
   .footer-grid{grid-template-columns:1fr}
   .hero-stats dt{font-size:1.5rem}
   .btn{padding:15px 22px}
+}
+
+@media (min-width:769px){.floating-bar{display:none !important}}
+@media (max-width:560px){
+  .hero h1{font-size:clamp(2.65rem,10vw,4rem)}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px}
+  .hero-stats div{margin:0;padding:14px 0 0}
+  .hero-stats dt{font-size:1.35rem}
+  .hero-stats dd{font-size:.63rem;letter-spacing:.1em}
+  .hero-disclaimer{font-size:.7rem}
+}
+@media (max-width:380px){
+  .header-inner{gap:8px}
+  .brand{gap:8px}
+  .brand-mark{width:38px;height:38px}
+  .brand-mark svg{width:26px;height:26px}
+  .brand-text strong{font-size:1.05rem;letter-spacing:.12em}
+  .brand-text small{font-size:.53rem;letter-spacing:.25em}
+  .header-actions{gap:6px}
+  .menu-toggle{padding:9px}
+  .room-top{flex-direction:column;gap:6px}
+  .room-meta{text-align:left}
+  .meta-separator{display:inline}
+  .room-meta br{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+  .js-animate .reveal{opacity:1;transform:none}
+}
+
+@media (max-width:360px){
+  .date-row,.summary-controls{grid-template-columns:minmax(0,1fr)}
+  .summary-controls .qty-wrap{grid-column:auto}
 }
