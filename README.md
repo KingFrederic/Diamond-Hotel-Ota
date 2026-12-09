@@ -1,27 +1,39 @@
-# Diamond Hotel · Ota
+# Sing @ Diamond International Hotel & Suites
 
-A responsive, static booking website for Diamond Hotel in Ota, Ogun State, Nigeria.
+A responsive, static website for Sing @ Diamond International Hotel & Suites in Ota, Ogun State, Nigeria.
 
 ## Features
 
-- Sticky navigation, live room count, and a full-bleed hero
-- Eight example room types with category filters and four-slide galleries
-- Carousel arrows, pagination, keyboard controls, and touch or drag support
-- Per-room dates and quantities, calendar-day night counts, and a live booking summary in Nigerian Naira
-- Guest detail validation and a preformatted WhatsApp message to +1 (301) 305-4910
-- Responsive layouts, locally hosted fonts, reduced-motion support, and accessible form labels
+- Hotel information and a responsive navigation with an enquiry count
+- Six room types from the hotel's promotional sign: Semi Standard, Standard, Semi Deluxe, Deluxe, Comfort Suite and Presidential
+- Category filters plus four-slide room galleries with arrows, pagination, keyboard and swipe/drag support
+- Per-room check-in/check-out dates, quantities, calendar-day night counts and a live stay-enquiry summary
+- Guest detail validation and a prefilled WhatsApp enquiry to **+234 808 460 4180**
+- Hotel contact links for calls, email, Instagram and directions
+- Responsive layouts, locally hosted fonts, reduced-motion support and accessible form labels
+
+## Hotel details used
+
+- **Name:** Sing @ Diamond International Hotel & Suites
+- **Motto:** Where Elegance Meets Comfort
+- **Address:** Behind Cannaland Ark, 7 Acres, Idiroko Road, Ota, Ogun State
+- **Phone / WhatsApp:** +234 808 460 4180
+- **Email:** singdiamondinternationalhotel@gmail.com
+- **Instagram:** @singdiamondinternationalhotel
+- **Facebook:** Sing Diamond
+- **Hotel highlights shown on the sign:** Free Wi-Fi, 24/7 power supply and gift shop. The sign's photo collage also shows a swimming pool.
 
 ## Before launch
 
-The room names, prices, capacities, sizes, amenities, and descriptions are **sample content**, not confirmed hotel information. Update the `ROOMS` array in `app.js` with the hotel's actual details and rates.
+Rates, room features, capacities and availability were not provided, so the site does not invent or publish them. Each room type is marked **Rate on request**, and enquiries ask the hotel to confirm a price and availability. If confirmed rates become available, add them to the corresponding `price` in the `ROOMS` array in `app.js`; the live per-night, subtotal and total display will then calculate automatically.
 
-The images are **AI-generated illustrations**, not photographs of Diamond Hotel. Several gallery slides are crops of an illustration rather than separate camera angles. Replace the files in `assets/` with licensed, verified hotel photography, including three or four distinct views for each room, before publishing.
+`assets/hotel-sign.jpeg` is the hotel-sign photo supplied for this update. Existing room-gallery images are illustrative previews, not verified photographs of these room types. Replace them with licensed, current hotel photography before publishing if available.
 
-This is a client-side enquiry flow, not a reservation or payment system. WhatsApp opens with a draft message for the guest to send; the hotel must confirm availability, rates, and the reservation.
+This is a client-side enquiry flow, not a reservation or payment system. WhatsApp opens with a draft message for the guest to send; the hotel must confirm the stay.
 
 ## Run locally
 
-No build step or runtime dependencies are needed. From the project directory, run:
+No build step or runtime dependencies are needed to run the website. From the project directory, run:
 
 ```bash
 python3 -m http.server 8000
@@ -38,12 +50,12 @@ npm install
 npm test
 ```
 
-The test dependency is only needed for development, not for running the website.
+`jsdom` is used only for development tests, not for running the website.
 
 ## Structure
 
-- `index.html` - page structure and content
-- `styles.css` - layout, design system, and animations
-- `app.js` - example rooms, galleries, booking state, and WhatsApp integration
-- `assets/` - illustrative images and locally hosted fonts
-- `tests/` - booking and validation regression tests
+- `index.html` — page structure and hotel content
+- `styles.css` — responsive visual system and animations
+- `app.js` — room types, galleries, date handling, enquiry state and WhatsApp integration
+- `assets/` — hotel photo, illustrative room images and locally hosted fonts
+- `tests/` — booking and validation regression tests

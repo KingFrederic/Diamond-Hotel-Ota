@@ -1,40 +1,45 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Diamond Hotel · Ota, Ogun State | Rooms and Direct WhatsApp Booking</title>
-  <meta name="description" content="Diamond Hotel in Ota, Ogun State. Contemporary comfort and warm hospitality. Explore rooms, select your stay and book directly via WhatsApp." />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#103f3d" />
+  <title>Sing @ Diamond International Hotel &amp; Suites | Ota, Ogun State</title>
+  <meta name="description" content="Discover Sing @ Diamond International Hotel & Suites in Ota, Ogun State. Explore room types and send a direct stay enquiry to our team." />
+  <meta property="og:title" content="Sing @ Diamond International Hotel &amp; Suites" />
+  <meta property="og:description" content="Where elegance meets comfort. Find us behind Cannaland Ark, 7 Acres, Idiroko Road, Ota, Ogun State." />
+  <meta property="og:type" content="website" />
+  <link rel="preload" as="image" href="assets/hotel-sign.jpeg" fetchpriority="high" />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23111110' d='M16 2 30 12 16 30 2 12Z'/%3E%3Cpath fill='%23c9a86a' d='M16 2 22 12 16 30 10 12Z'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23103f3d'/%3E%3Cpath d='M20 5 34 16 20 35 6 16Z' fill='%23f0a08a'/%3E%3Cpath d='M20 5 26 16 20 35 14 16Z' fill='%23fff7eb'/%3E%3C/svg%3E" />
 </head>
 <body>
-  <a class="skip-link" href="#rooms">Skip to rooms</a>
+  <a class="skip-link" href="#rooms">Skip to room types</a>
 
   <header class="site-header" id="siteHeader">
     <div class="header-inner">
-      <a class="brand" href="#top" aria-label="DIAMOND HOTEL · OTA home">
+      <a class="brand" href="#top" aria-label="Sing at Diamond International Hotel and Suites home">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="30" height="30"><path fill="currentColor" d="M16 2 30 12 16 30 2 12Z"/><path fill="#c9a86a" d="M16 2 22 12 16 30 10 12Z"/></svg>
+          <svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 30 12 16 30 2 12Z"/><path fill="#f0a08a" d="M16 2 22 12 16 30 10 12Z"/></svg>
         </span>
         <span class="brand-text">
-          <strong>DIAMOND</strong>
-          <small>HOTEL · OTA</small>
+          <strong>SING <i>@</i> DIAMOND</strong>
+          <small>INTERNATIONAL HOTEL &amp; SUITES</small>
         </span>
       </a>
 
-      <nav class="main-nav" id="mainNav" aria-label="Primary">
-        <a href="#overview">Overview</a>
-        <a href="#rooms">Rooms &amp; Suites</a>
-        <a href="#booking">Your Booking</a>
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a href="#overview">The hotel</a>
+        <a href="#rooms">Rooms &amp; suites</a>
+        <a href="#location">Find us</a>
       </nav>
 
       <div class="header-actions">
-        <a class="booking-badge" href="#booking" id="headerBookingBadge" aria-label="View your booking">
-          <span class="badge-label">Your Booking</span>
+        <a class="booking-badge" href="#booking" id="headerBookingBadge" aria-label="View your stay enquiry">
+          <span class="badge-label">Your stay</span>
           <span class="badge-count" id="selectedCountBadge" aria-live="polite">0</span>
         </a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -42,165 +47,236 @@
   </header>
 
   <main id="top">
-    <!-- HERO -->
-    <section class="hero" aria-label="Diamond Hotel introduction">
-      <div class="hero-media">
-        <img src="assets/hero.jpg" alt="Illustrative image of a contemporary hotel lounge" fetchpriority="high" />
-        <div class="hero-shade"></div>
-      </div>
-      <div class="hero-content">
-        <p class="eyebrow reveal">Ota · Ogun State · Nigeria</p>
-        <h1 class="reveal">Stay beautifully<br />in <em>Ota.</em></h1>
-        <p class="hero-sub reveal">Contemporary comfort and genuine Nigerian hospitality, designed for rest, work and celebration. Choose your room, set your dates and book in seconds.</p>
-        <div class="hero-ctas reveal">
-          <a class="btn btn-light" href="#rooms">Explore Rooms
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg>
-          </a>
-          <a class="btn btn-ghost" href="#booking">Your Booking</a>
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-orbit hero-orbit-one" aria-hidden="true"></div>
+      <div class="hero-orbit hero-orbit-two" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy reveal">
+          <p class="eyebrow eyebrow-light"><span class="status-dot"></span> Now open <span class="eyebrow-divider">·</span> Ota, Ogun State</p>
+          <h1 id="heroTitle">Where elegance<br />meets <em>comfort.</em></h1>
+          <p class="hero-sub">Welcome to Sing @ Diamond International Hotel &amp; Suites. Find a room to suit your visit, then send your dates straight to our team.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-coral" href="#rooms">Explore room types
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0-6-6m6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-outline" href="https://wa.me/2348084604180" target="_blank" rel="noopener">Chat with us</a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>6</dt><dd>Room types</dd></div>
+            <div><dt>24/7</dt><dd>Power supply</dd></div>
+            <div><dt>Ota</dt><dd>Ogun State</dd></div>
+          </dl>
         </div>
-        <dl class="hero-stats reveal">
-          <div><dt>8</dt><dd>Example rooms</dd></div>
-          <div><dt>₦45k</dt><dd>Example from / night</dd></div>
-          <div><dt>Direct</dt><dd>WhatsApp enquiries</dd></div>
-        </dl>
-        <p class="hero-disclaimer">Illustrative imagery and sample rates. Please confirm details with the hotel.</p>
+
+        <div class="hero-visual reveal">
+          <div class="hero-photo-frame">
+            <img src="assets/hotel-sign.jpeg" alt="The Sing @ Diamond International Hotel & Suites sign at the hotel in Ota" fetchpriority="high" />
+            <span class="photo-label"><span class="photo-label-dot"></span> A real photo from the hotel</span>
+          </div>
+          <div class="open-card">
+            <span class="open-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+            </span>
+            <span><strong>Find your way to us</strong><small>Behind Cannaland Ark, Ota</small></span>
+            <a href="#location" aria-label="View our location">
+              <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0-6-6m6 6-6 6"/></svg>
+            </a>
+          </div>
+          <p class="hero-photo-note">The hotel’s own banner, photographed on site.</p>
+        </div>
       </div>
-      <a class="scroll-hint" href="#overview" aria-label="Scroll to overview">
-        <span>Scroll</span>
-        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg>
-      </a>
+      <a class="scroll-hint" href="#overview" aria-label="Scroll to hotel overview"><span>Discover</span><span aria-hidden="true">↓</span></a>
     </section>
 
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <span>Diamond Hotel · Ota</span><span>·</span><span>Contemporary Comfort</span><span>·</span><span>Warm Hospitality</span><span>·</span><span>Direct WhatsApp Booking</span><span>·</span><span>Example rates from ₦45,000</span><span>·</span>
-        <span>Diamond Hotel · Ota</span><span>·</span><span>Contemporary Comfort</span><span>·</span><span>Warm Hospitality</span><span>·</span><span>Direct WhatsApp Booking</span><span>·</span><span>Example rates from ₦45,000</span><span>·</span>
+    <div class="highlights" aria-label="Hotel highlights">
+      <div class="container highlights-inner">
+        <span class="highlights-label">A little more ease</span>
+        <span class="highlight-item"><span class="highlight-mark">01</span> Free Wi-Fi</span>
+        <span class="highlight-item"><span class="highlight-mark">02</span> 24/7 power supply</span>
+        <span class="highlight-item"><span class="highlight-mark">03</span> Gift shop</span>
+        <span class="highlight-item"><span class="highlight-mark">04</span> Swimming pool</span>
       </div>
     </div>
 
-    <!-- OVERVIEW -->
-    <section class="section overview" id="overview">
-      <div class="container overview-grid">
-        <div class="overview-copy reveal">
-          <p class="eyebrow dark">01 · Overview</p>
-          <h2>A quieter kind of luxury, right here in Ota.</h2>
-          <p>Discover a considered way to stay in Ota, with room options for quiet escapes, productive visits and everything in between.</p>
-          <ul class="feature-list">
-            <li><strong>High speed Wi-Fi</strong><span>Stay connected throughout your visit.</span></li>
-            <li><strong>Breakfast included</strong><span>A simple way to begin the day.</span></li>
-            <li><strong>Work ready</strong><span>Space to get things done and unwind.</span></li>
-            <li><strong>Direct booking</strong><span>Send your stay details to the team on WhatsApp.</span></li>
-          </ul>
-          <a class="text-link" href="#rooms">Browse rooms and suites
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0-6-6m6 6-6 6"/></svg>
-          </a>
-        </div>
-        <div class="overview-media reveal">
-          <figure class="overview-main">
-            <img src="assets/lobby.jpg" alt="Illustrative image of a contemporary hotel suite and lounge" loading="lazy" />
-            <figcaption>A considered way to stay · Illustrative image</figcaption>
-          </figure>
-          <div class="overview-gallery">
-            <img src="assets/gallery-pool.jpg" alt="Illustrative hotel pool at dusk" loading="lazy" />
-            <img src="assets/gallery-lobby.jpg" alt="Illustrative hotel lobby" loading="lazy" />
-            <img src="assets/gallery-twin.jpg" alt="Illustrative twin room with two beds" loading="lazy" />
+    <section class="section overview" id="overview" aria-labelledby="overviewTitle">
+      <div class="container">
+        <div class="overview-intro">
+          <div class="overview-copy reveal">
+            <p class="eyebrow eyebrow-dark">01 <span>·</span> The Diamond experience</p>
+            <h2 id="overviewTitle">A warm welcome,<br />made for <em>Ota.</em></h2>
+          </div>
+          <div class="overview-text reveal">
+            <p>Discover quality and affordable luxury at Sing @ Diamond International Hotel &amp; Suites. Choose from six room and suite types, enjoy the essentials, and let our team help you plan your stay.</p>
+            <a class="text-link" href="#rooms">Find your room
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0-6-6m6 6-6 6"/></svg>
+            </a>
           </div>
         </div>
+
+        <div class="amenity-grid" aria-label="Hotel facilities">
+          <article class="amenity-card reveal">
+            <span class="amenity-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M7 12.5a13 13 0 0 1 18 0M10.5 16a8 8 0 0 1 11 0M14 19.5a3 3 0 0 1 4 0M16 23v.1"/></svg></span>
+            <span class="amenity-index">01 / CONNECT</span>
+            <h3>Free Wi-Fi</h3>
+            <p>Stay connected throughout your visit.</p>
+          </article>
+          <article class="amenity-card reveal">
+            <span class="amenity-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M18 4 9 17h7l-2 11 9-14h-7l2-10Z"/></svg></span>
+            <span class="amenity-index">02 / COMFORT</span>
+            <h3>24/7 power</h3>
+            <p>Reliable power supply, day and night.</p>
+          </article>
+          <article class="amenity-card reveal">
+            <span class="amenity-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M6 11h20l-1.5 15h-17L6 11Zm4 0a6 6 0 0 1 12 0M12 17v.1M20 17v.1"/></svg></span>
+            <span class="amenity-index">03 / CONVENIENCE</span>
+            <h3>Gift shop</h3>
+            <p>A thoughtful extra, right here at the hotel.</p>
+          </article>
+          <article class="amenity-card amenity-card-accent reveal">
+            <span class="amenity-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 20c3-2 5-2 8 0s5 2 8 0 5-2 8 0M4 25c3-2 5-2 8 0s5 2 8 0 5-2 8 0M10 14a6 6 0 1 1 12 0"/></svg></span>
+            <span class="amenity-index">04 / UNWIND</span>
+            <h3>Swimming pool</h3>
+            <p>Make room for a slower moment.</p>
+          </article>
+        </div>
+        <div class="motto-strip reveal"><span class="motto-star" aria-hidden="true">✳</span><p>Quality stays. Affordable luxury.</p><span class="motto-caption">The Sing @ Diamond promise</span></div>
       </div>
     </section>
 
-    <!-- ROOMS -->
-    <section class="section rooms-section" id="rooms">
+    <section class="section rooms-section" id="rooms" aria-labelledby="roomsTitle">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <p class="eyebrow dark">02 · Rooms &amp; Suites</p>
-            <h2>Choose your stay.</h2>
+            <p class="eyebrow eyebrow-dark">02 <span>·</span> Rooms &amp; suites</p>
+            <h2 id="roomsTitle">Choose the stay<br />that feels <em>right.</em></h2>
           </div>
-          <p class="section-note">Swipe through photos for each room. Select a room, set your dates and watch your booking update live.</p>
+          <p class="section-note">Six ways to settle in, from a Semi Standard room to a Presidential suite. Select a type to start your enquiry.</p>
         </div>
 
-        <p class="content-note">Preview content: images are illustrative. Room types, amenities and rates are sample values and require confirmation with the hotel.</p>
+        <p class="content-note"><strong>A note on room details:</strong> Photos are illustrative previews, not photographs of the listed rooms. Rates, room features and availability are confirmed directly by the hotel.</p>
 
-        <div class="filter-bar reveal" role="tablist" aria-label="Filter rooms by category" id="filterBar">
-          <button class="filter-tab is-active" role="tab" aria-selected="true" aria-controls="roomsGrid" tabindex="0" data-filter="all">All Rooms</button>
-          <button class="filter-tab" role="tab" aria-selected="false" aria-controls="roomsGrid" tabindex="-1" data-filter="Standard">Standard</button>
-          <button class="filter-tab" role="tab" aria-selected="false" aria-controls="roomsGrid" tabindex="-1" data-filter="Deluxe">Deluxe</button>
-          <button class="filter-tab" role="tab" aria-selected="false" aria-controls="roomsGrid" tabindex="-1" data-filter="Executive">Executive</button>
-          <button class="filter-tab" role="tab" aria-selected="false" aria-controls="roomsGrid" tabindex="-1" data-filter="Presidential/Royal Suite">Presidential/Royal Suite</button>
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter room types" id="filterBar">
+          <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="roomsGrid" tabindex="0" data-filter="all">All room types</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" aria-controls="roomsGrid" tabindex="-1" data-filter="Semi Standard">Semi Standard</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" aria-controls="roomsGrid" tabindex="-1" data-filter="Standard">Standard</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" aria-controls="roomsGrid" tabindex="-1" data-filter="Semi Deluxe">Semi Deluxe</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" aria-controls="roomsGrid" tabindex="-1" data-filter="Deluxe">Deluxe</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" aria-controls="roomsGrid" tabindex="-1" data-filter="Comfort Suite">Comfort Suite</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" aria-controls="roomsGrid" tabindex="-1" data-filter="Presidential">Presidential</button>
         </div>
 
-        <div class="rooms-grid" id="roomsGrid" role="tabpanel" aria-label="Room options" aria-live="polite"></div>
+        <div class="rooms-grid" id="roomsGrid" role="tabpanel" aria-label="Available room types" aria-live="polite"></div>
         <p class="rooms-empty" id="roomsEmpty" hidden>No rooms in this category yet.</p>
       </div>
     </section>
 
-    <!-- BOOKING -->
-    <section class="section booking-section" id="booking">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <p class="eyebrow dark">03 · Your Booking</p>
-            <h2>Your stay, at a glance.</h2>
+    <section class="section location-section" id="location" aria-labelledby="locationTitle">
+      <div class="container location-grid">
+        <div class="location-copy reveal">
+          <p class="eyebrow eyebrow-dark">03 <span>·</span> Find your way</p>
+          <h2 id="locationTitle">A little closer<br />than you <em>think.</em></h2>
+          <p>Come find us in Ota, Ogun State. We’re just behind Cannaland Ark, on Idiroko Road.</p>
+          <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&amp;query=Behind%20Cannaland%20Ark%2C%207%20Acres%2C%20Idiroko%20Road%2C%20Ota%2C%20Ogun%20State%2C%20Nigeria" target="_blank" rel="noopener">Get directions
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0-6-6m6 6-6 6"/></svg>
+          </a>
+        </div>
+
+        <div class="contact-panel reveal">
+          <div class="contact-panel-top"><span class="contact-overline">Come say hello</span><span class="contact-spark" aria-hidden="true">✳</span></div>
+          <address>Behind Cannaland Ark,<br />7 Acres, Idiroko Road,<br />Ota, Ogun State, Nigeria.</address>
+          <div class="contact-divider"></div>
+          <div class="contact-links">
+            <a class="contact-link" href="tel:+2348084604180">
+              <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 3h4l2 5-3 2a16 16 0 0 0 6 6l2-3 5 2v4c0 1.1-.9 2-2 2C10 21 3 14 3 5c0-1.1.9-2 2-2Z"/></svg></span>
+              <span><small>Call the hotel</small><strong>+234 808 460 4180</strong></span>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="contact-link" href="mailto:singdiamondinternationalhotel@gmail.com">
+              <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span><small>Email us</small><strong>singdiamondinternationalhotel@gmail.com</strong></span>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="contact-link" href="https://www.instagram.com/singdiamondinternationalhotel/" target="_blank" rel="noopener">
+              <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="6" r="1" fill="currentColor"/></svg></span>
+              <span><small>Instagram</small><strong>@singdiamondinternationalhotel</strong></span>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
           </div>
-          <p class="section-note">Review every room, date and total below. Then send your reservation directly to our team on WhatsApp.</p>
+          <p class="facebook-note">Also on Facebook as <strong>Sing Diamond</strong></p>
+          <a class="btn btn-coral contact-cta" href="https://wa.me/2348084604180" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.03h-.01a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.12.82.83-3.04-.2-.31a8.08 8.08 0 0 1-1.24-4.28c0-4.47 3.64-8.11 8.12-8.11 2.16 0 4.2.84 5.73 2.37a8.05 8.05 0 0 1 2.37 5.74c0 4.47-3.64 8.12-8.05 8.12Zm4.45-6.08c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.25-.63.79-.77.96-.14.16-.29.19-.53.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.25-.01-.38.11-.51.11-.11.24-.29.37-.43.12-.14.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.32-.75-1.81-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.46-.28Z"/></svg>
+            Message us on WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section booking-section" id="booking" aria-labelledby="bookingTitle">
+      <div class="container">
+        <div class="section-head booking-section-head reveal">
+          <div>
+            <p class="eyebrow eyebrow-light">04 <span>·</span> Your stay</p>
+            <h2 id="bookingTitle">Make it <em>yours.</em></h2>
+          </div>
+          <p class="section-note">Choose your room types and dates. We’ll open a WhatsApp message so the hotel can confirm current rates and availability.</p>
         </div>
 
         <div class="booking-grid">
-          <!-- Summary -->
-          <div class="summary-card reveal" aria-label="Booking summary">
+          <div class="summary-card reveal" aria-label="Stay enquiry summary">
             <div class="summary-head">
-              <h3>Selected Rooms</h3>
+              <div><p class="booking-card-kicker">YOUR SELECTION</p><h3>Stay summary</h3></div>
               <span class="summary-count" id="summaryCount">0 rooms</span>
             </div>
             <div id="summaryList" class="summary-list"></div>
             <div class="summary-empty" id="summaryEmpty">
-              <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M3 10.5 12 3l9 7.5M5 9.5V21h14V9.5M9 21v-6h6v6"/></svg>
-              <p><strong>No rooms selected yet.</strong></p>
-              <p>Select a room above to start your booking. Your dates and total will appear here instantly.</p>
-              <a class="btn btn-dark btn-small" href="#rooms">Explore Rooms</a>
+              <span class="empty-diamond" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="34" height="34"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M16 3 29 13 16 29 3 13Z"/><path fill="none" stroke="currentColor" stroke-width="1.5" d="m3 13 26 0M16 3l-4 10 4 16 4-16-4-10Z"/></svg>
+              </span>
+              <p><strong>Your stay starts here.</strong></p>
+              <p>Select a room type above to add it to your enquiry. Choose dates to see the length of your stay.</p>
+              <a class="btn btn-light btn-small" href="#rooms">Explore room types</a>
             </div>
             <div class="summary-total" id="summaryTotalRow" hidden>
-              <span>Grand Total</span>
-              <strong id="grandTotal">₦0</strong>
+              <span>Rate &amp; availability</span>
+              <strong id="grandTotal">To be confirmed</strong>
             </div>
             <details class="wa-preview" id="waPreviewWrap">
-              <summary>Preview WhatsApp message</summary>
-              <pre id="waPreview" aria-live="polite">Select a room to preview your message.</pre>
+              <summary>Preview your WhatsApp message</summary>
+              <pre id="waPreview" aria-live="polite">Select a room type to preview your message.</pre>
             </details>
           </div>
 
-          <!-- Guest form -->
           <div class="guest-card reveal">
-            <h3>Guest Information</h3>
-            <p class="guest-intro">Tell us who is staying. We only use these details to confirm your reservation.</p>
+            <p class="booking-card-kicker">A FEW DETAILS</p>
+            <h3>Who’s travelling?</h3>
+            <p class="guest-intro">Share your details and the hotel team will follow up to help with your enquiry.</p>
             <form id="guestForm" novalidate>
               <div class="field">
-                <label for="guestName">Full Name <span aria-hidden="true">*</span></label>
+                <label for="guestName">Full name <span aria-hidden="true">*</span></label>
                 <input id="guestName" name="name" type="text" required aria-describedby="errorName" placeholder="e.g. Adaeze Okafor" autocomplete="name" />
                 <p class="field-error" id="errorName" role="alert" hidden>Please enter your full name.</p>
               </div>
               <div class="field">
-                <label for="guestEmail">Email Address <span aria-hidden="true">*</span></label>
+                <label for="guestEmail">Email address <span aria-hidden="true">*</span></label>
                 <input id="guestEmail" name="email" type="email" required aria-describedby="errorEmail" placeholder="you@example.com" autocomplete="email" />
                 <p class="field-error" id="errorEmail" role="alert" hidden>Please enter a valid email address.</p>
               </div>
               <div class="field">
-                <label for="guestPhone">Phone Number <span aria-hidden="true">*</span></label>
-                <input id="guestPhone" name="phone" type="tel" required aria-describedby="errorPhone" placeholder="e.g. +234 801 234 5678" autocomplete="tel" />
+                <label for="guestPhone">Phone number <span aria-hidden="true">*</span></label>
+                <input id="guestPhone" name="phone" type="tel" required aria-describedby="errorPhone" placeholder="e.g. +234 808 460 4180" autocomplete="tel" />
                 <p class="field-error" id="errorPhone" role="alert" hidden>Please enter a valid phone number.</p>
               </div>
               <div class="field">
-                <label for="guestRequests">Special Requests / Arrival Time <span class="optional">(optional)</span></label>
-                <textarea id="guestRequests" name="requests" rows="3" placeholder="e.g. Arriving at 4pm. High floor preferred."></textarea>
+                <label for="guestRequests">Special requests <span class="optional">(optional)</span></label>
+                <textarea id="guestRequests" name="requests" rows="3" placeholder="Arrival time, accessibility needs, or anything else we should know."></textarea>
               </div>
               <p class="form-error" id="formError" role="alert" hidden></p>
-              <p class="booking-disclaimer">Sample rates and availability require confirmation. Opening WhatsApp does not confirm a reservation.</p>
+              <p class="booking-disclaimer">Rates and availability are confirmed by the hotel. Sending a WhatsApp enquiry does not confirm a reservation.</p>
               <button type="submit" class="btn btn-whatsapp" id="whatsappBtn">
                 <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.03h-.01a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.12.82.83-3.04-.2-.31a8.08 8.08 0 0 1-1.24-4.28c0-4.47 3.64-8.11 8.12-8.11 2.16 0 4.2.84 5.73 2.37a8.05 8.05 0 0 1 2.37 5.74c0 4.47-3.64 8.12-8.05 8.12Zm4.45-6.08c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.25-.63.79-.77.96-.14.16-.29.19-.53.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.25-.01-.38.11-.51.11-.11.24-.29.37-.43.12-.14.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.32-.75-1.81-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.46-.28Z"/></svg>
-                Book Now via WhatsApp
+                Send stay enquiry on WhatsApp
               </button>
-              <p class="form-note">You will be taken to WhatsApp with your booking ready to send to +1 (301) 305-4910.</p>
+              <p class="form-note">We’ll open a message addressed to +234 808 460 4180.</p>
             </form>
           </div>
         </div>
@@ -210,40 +286,41 @@
 
   <footer class="site-footer">
     <div class="container footer-grid">
-      <div>
-        <p class="footer-brand">DIAMOND <span>HOTEL</span></p>
-        <p>Contemporary comfort and warm hospitality in Ota, Ogun State, Nigeria.</p>
+      <div class="footer-about">
+        <a class="brand footer-brand" href="#top" aria-label="Sing at Diamond International Hotel and Suites home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="27" height="27"><path fill="currentColor" d="M16 2 30 12 16 30 2 12Z"/><path fill="#f0a08a" d="M16 2 22 12 16 30 10 12Z"/></svg></span>
+          <span class="brand-text"><strong>SING <i>@</i> DIAMOND</strong><small>INTERNATIONAL HOTEL &amp; SUITES</small></span>
+        </a>
+        <p>Where elegance meets comfort.<br />Quality stays and warm hospitality in Ota.</p>
       </div>
       <div>
-        <h4>Visit</h4>
-        <p>Ota, Ogun State, Nigeria</p>
-        <p>Contact us on WhatsApp</p>
+        <h4>Visit us</h4>
+        <p>Behind Cannaland Ark,<br />7 Acres, Idiroko Road,<br />Ota, Ogun State, Nigeria.</p>
+        <a class="footer-link" href="https://www.google.com/maps/search/?api=1&amp;query=Behind%20Cannaland%20Ark%2C%207%20Acres%2C%20Idiroko%20Road%2C%20Ota%2C%20Ogun%20State%2C%20Nigeria" target="_blank" rel="noopener">Get directions ↗</a>
       </div>
       <div>
-        <h4>Book direct</h4>
-        <p>WhatsApp: +1 (301) 305-4910</p>
-        <a href="https://wa.me/13013054910" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        <h4>Talk to us</h4>
+        <p><a href="tel:+2348084604180">+234 808 460 4180</a></p>
+        <p><a href="mailto:singdiamondinternationalhotel@gmail.com">singdiamondinternationalhotel@gmail.com</a></p>
+        <a class="footer-link" href="https://wa.me/2348084604180" target="_blank" rel="noopener">WhatsApp the hotel ↗</a>
       </div>
       <div>
         <h4>Explore</h4>
-        <p><a href="#overview">Overview</a></p>
-        <p><a href="#rooms">Rooms &amp; Suites</a></p>
-        <p><a href="#booking">Your Booking</a></p>
+        <p><a href="#overview">The hotel</a></p>
+        <p><a href="#rooms">Rooms &amp; suites</a></p>
+        <p><a href="#booking">Your stay</a></p>
+        <p><a href="https://www.instagram.com/singdiamondinternationalhotel/" target="_blank" rel="noopener">Instagram ↗</a></p>
       </div>
     </div>
     <div class="container footer-bottom">
-      <p>© <span id="year"></span> Diamond Hotel, Ota. All rights reserved.</p>
-      <p>Sample rates in Nigerian Naira (₦), subject to confirmation.</p>
+      <p>© <span id="year"></span> Sing @ Diamond International Hotel &amp; Suites</p>
+      <p>Room details, rates and availability are confirmed directly by the hotel.</p>
     </div>
   </footer>
 
-  <!-- Floating booking bar (mobile) -->
   <div class="floating-bar" id="floatingBar" hidden>
-    <div>
-      <span id="floatingCount">0 rooms</span>
-      <strong id="floatingTotal">₦0</strong>
-    </div>
-    <a href="#booking" class="btn btn-light btn-small">View Booking</a>
+    <div><span id="floatingCount">0 rooms selected</span><strong id="floatingTotal">Rate on request</strong></div>
+    <a href="#booking" class="btn btn-light btn-small">View your stay</a>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
