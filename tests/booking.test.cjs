@@ -40,20 +40,38 @@ function card(doc, id) {
   return doc.querySelector(`.room-card[data-room-id="${id}"]`);
 }
 
+function setStay(win, roomCard, checkInOffset, checkOutOffset) {
+  change(win, roomCard.querySelector('[data-checkin]'), win.todayPlus(checkInOffset));
+  change(win, roomCard.querySelector('[data-checkout]'), win.todayPlus(checkOutOffset));
+}
+
+test('the site reflects the hotel sign and uses only confirmed room categories', (t) => {
+  const { doc } = startApp(t);
+  assert.match(doc.title, /Sing @ Diamond International Hotel & Suites/);
+  assert.match(doc.querySelector('#location').textContent, /Behind Cannaland Ark/);
+  assert.match(doc.querySelector('#location').textContent, /7 Acres, Idiroko Road/);
+  assert.equal(doc.querySelector('a[href="tel:+2348084604180"]') !== null, true);
+  assert.equal(doc.querySelector('a[href="mailto:singdiamondinternationalhotel@gmail.com"]') !== null, true);
+  assert.equal(doc.querySelectorAll('.room-card').length, 6);
+  assert.deepEqual(
+    Array.from(doc.querySelectorAll('.room-card')).map((item) => item.dataset.category),
+    ['Semi Standard', 'Standard', 'Semi Deluxe', 'Deluxe', 'Comfort Suite', 'Presidential']
+  );
+  assert.match(doc.querySelector('.content-note').textContent, /illustrative previews/i);
+});
+
 test('room filters, carousel controls, and keyboard navigation', (t) => {
   const { win, doc } = startApp(t);
-  assert.equal(doc.querySelectorAll('.room-card').length, 8);
-  assert.equal(doc.querySelectorAll('.carousel-slide').length, 32);
-  assert.equal(doc.querySelectorAll('.amenity-pills').length, 8);
-  for (const pills of doc.querySelectorAll('.amenity-pills')) assert.equal(pills.children.length, 5);
+  assert.equal(doc.querySelectorAll('.room-card').length, 6);
+  assert.equal(doc.querySelectorAll('.carousel-slide').length, 24);
   doc.querySelector('[data-filter="Deluxe"]').click();
-  assert.equal(doc.querySelectorAll('.room-card:not(.is-hidden)').length, 2);
+  assert.equal(doc.querySelectorAll('.room-card:not(.is-hidden)').length, 1);
   const tab = doc.querySelector('[data-filter="Deluxe"]');
   tab.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
-  assert.equal(doc.querySelector('[data-filter="Executive"]').getAttribute('aria-selected'), 'true');
+  assert.equal(doc.querySelector('[data-filter="Comfort Suite"]').getAttribute('aria-selected'), 'true');
   doc.querySelector('[data-filter="all"]').click();
 
-  const carousel = card(doc, 'standard-classic').querySelector('[data-carousel]');
+  const carousel = card(doc, 'semi-standard').querySelector('[data-carousel]');
   carousel.querySelector('[data-next]').click();
   assert.equal(carousel.querySelector('[data-counter]').textContent, '2 / 4');
   assert.equal(carousel.querySelector('[data-dot="1"]').getAttribute('aria-pressed'), 'true');
@@ -63,37 +81,35 @@ test('room filters, carousel controls, and keyboard navigation', (t) => {
   assert.equal(carousel.querySelector('[data-counter]').textContent, '1 / 4');
 });
 
-test('room quantities and dates update all booking totals', (t) => {
+test('room quantities, dates, and enquiry summary stay in sync', (t) => {
   const { win, doc } = startApp(t);
-  const room = card(doc, 'standard-classic');
-  room.querySelector('[data-select]').click();
+  const semiStandard = card(doc, 'semi-standard');
+  semiStandard.querySelector('[data-select]').click();
   assert.equal(doc.querySelector('#selectedCountBadge').textContent, '1');
-  assert.equal(doc.querySelector('#grandTotal').textContent, '₦90,000');
-  room.querySelector('[data-inc]').click();
+  assert.equal(doc.querySelector('#grandTotal').textContent, 'Check dates');
+  semiStandard.querySelector('[data-inc]').click();
   assert.equal(doc.querySelector('#selectedCountBadge').textContent, '2');
-  assert.equal(doc.querySelector('#grandTotal').textContent, '₦180,000');
 
-  const checkIn = win.todayPlus(10);
-  const checkOut = win.todayPlus(13);
-  change(win, room.querySelector('[data-checkin]'), checkIn);
-  change(win, room.querySelector('[data-checkout]'), checkOut);
-  assert.equal(doc.querySelector('#grandTotal').textContent, '₦270,000');
-  assert.equal(room.querySelector('[data-nights]').textContent.trim(), '3 nights');
-  assert.equal(doc.querySelector('[data-s-checkin]').value, checkIn);
-  assert.equal(doc.querySelector('[data-s-checkout]').value, checkOut);
+  setStay(win, semiStandard, 10, 13);
+  assert.equal(doc.querySelector('#grandTotal').textContent, 'Rate on request');
+  assert.equal(semiStandard.querySelector('[data-nights]').textContent.trim(), '3 nights');
+  assert.equal(doc.querySelector('[data-s-checkin]').value, win.todayPlus(10));
+  assert.equal(doc.querySelector('[data-s-checkout]').value, win.todayPlus(13));
 
-  card(doc, 'deluxe-king').querySelector('[data-select]').click();
-  assert.equal(doc.querySelector('#grandTotal').textContent, '₦420,000');
-  doc.querySelector('[data-summary-id="deluxe-king"] [data-s-inc]').click();
-  assert.equal(doc.querySelector('#grandTotal').textContent, '₦570,000');
-  doc.querySelector('[data-summary-id="deluxe-king"] [data-remove]').click();
-  assert.equal(doc.querySelector('#grandTotal').textContent, '₦270,000');
+  const deluxe = card(doc, 'deluxe');
+  deluxe.querySelector('[data-select]').click();
+  setStay(win, deluxe, 20, 22);
+  assert.equal(doc.querySelector('#grandTotal').textContent, 'Rate on request');
+  doc.querySelector('[data-summary-id="deluxe"] [data-s-inc]').click();
+  assert.equal(doc.querySelector('#selectedCountBadge').textContent, '4');
+  doc.querySelector('[data-summary-id="deluxe"] [data-remove]').click();
+  assert.equal(doc.querySelector('#grandTotal').textContent, 'Rate on request');
   assert.equal(doc.querySelector('#selectedCountBadge').textContent, '2');
 });
 
-test('rejects invalid dates, including past check-in, before opening WhatsApp', (t) => {
+test('rejects invalid dates before opening WhatsApp', (t) => {
   const { win, doc, opened } = startApp(t);
-  const room = card(doc, 'standard-classic');
+  const room = card(doc, 'semi-standard');
   room.querySelector('[data-select]').click();
   change(win, room.querySelector('[data-checkin]'), win.todayPlus(-1));
   assert.match(room.querySelector('[data-date-error]').textContent, /past/);
@@ -106,7 +122,7 @@ test('rejects invalid dates, including past check-in, before opening WhatsApp', 
   change(win, room.querySelector('[data-checkin]'), checkIn);
   change(win, room.querySelector('[data-checkout]'), win.todayPlus(9));
   assert.match(room.querySelector('[data-date-error]').textContent, /after check-in/);
-  assert.match(doc.querySelector('#waPreview').textContent, /valid dates/);
+  assert.match(doc.querySelector('#waPreview').textContent, /Choose valid dates/);
   submit(win, doc);
   assert.equal(opened(), null);
 
@@ -114,22 +130,20 @@ test('rejects invalid dates, including past check-in, before opening WhatsApp', 
   assert.match(room.querySelector('[data-date-error]').textContent, /both check-in and check-out/);
 });
 
-test('validates guest details and generates the exact multi-room WhatsApp message', (t) => {
+test('validates guest details and prepares an accurate multi-room WhatsApp enquiry', (t) => {
   const { win, doc, opened } = startApp(t);
   submit(win, doc);
-  assert.match(doc.querySelector('#formError').textContent, /select at least one room/);
+  assert.match(doc.querySelector('#formError').textContent, /select at least one room type/);
   assert.equal(opened(), null);
 
-  const standard = card(doc, 'standard-classic');
-  standard.querySelector('[data-select]').click();
-  standard.querySelector('[data-inc]').click();
-  const firstIn = win.todayPlus(10), firstOut = win.todayPlus(13);
-  change(win, standard.querySelector('[data-checkin]'), firstIn);
-  change(win, standard.querySelector('[data-checkout]'), firstOut);
-  const deluxe = card(doc, 'deluxe-king');
+  const semiStandard = card(doc, 'semi-standard');
+  semiStandard.querySelector('[data-select]').click();
+  semiStandard.querySelector('[data-inc]').click();
+  setStay(win, semiStandard, 10, 13);
+
+  const deluxe = card(doc, 'deluxe');
   deluxe.querySelector('[data-select]').click();
-  const secondIn = deluxe.querySelector('[data-checkin]').value;
-  const secondOut = deluxe.querySelector('[data-checkout]').value;
+  setStay(win, deluxe, 20, 22);
 
   doc.querySelector('#guestName').value = 'Adaeze Okafor';
   doc.querySelector('#guestEmail').value = 'not-an-email';
@@ -146,36 +160,38 @@ test('validates guest details and generates the exact multi-room WhatsApp messag
   doc.querySelector('#guestEmail').value = 'adaeze@example.com';
   submit(win, doc);
   const url = new URL(opened());
-  assert.equal(url.origin + url.pathname, 'https://wa.me/13013054910');
+  assert.equal(url.origin + url.pathname, 'https://wa.me/2348084604180');
   const message = url.searchParams.get('text');
   const expected = [
-    '*NEW RESERVATION - DIAMOND HOTEL (OTA, OGUN STATE)*',
+    '*STAY ENQUIRY - SING @ DIAMOND INTERNATIONAL HOTEL & SUITES*',
     '',
-    '*Guest Details:*',
+    '*Guest details:*',
     '- Name: Adaeze Okafor',
     '- Email: adaeze@example.com',
     '- Phone: +234 801 234 5678',
     '',
-    '*Booked Rooms:*',
-    '1. Standard Classic Room (Standard) x 2',
-    `   Check-in: ${win.formatDate(firstIn)} | Check-out: ${win.formatDate(firstOut)} (3 Days/Nights)`,
-    '   Rate: ₦45,000/night | Subtotal: ₦270,000',
-    '2. Deluxe King Room (Deluxe) x 1',
-    `   Check-in: ${win.formatDate(secondIn)} | Check-out: ${win.formatDate(secondOut)} (2 Days/Nights)`,
-    '   Rate: ₦75,000/night | Subtotal: ₦150,000',
+    '*Requested room types:*',
+    '1. Semi Standard Room x 2',
+    `   Check-in: ${win.formatDate(win.todayPlus(10))} | Check-out: ${win.formatDate(win.todayPlus(13))} (3 nights)`,
+    '   Rate: Please confirm current rate | Subtotal: To be confirmed',
+    '2. Deluxe Room x 1',
+    `   Check-in: ${win.formatDate(win.todayPlus(20))} | Check-out: ${win.formatDate(win.todayPlus(22))} (2 nights)`,
+    '   Rate: Please confirm current rate | Subtotal: To be confirmed',
     '',
-    '*Total Amount:* ₦420,000',
-    '*Special Requests:* None'
+    '*Rate & availability:* Please confirm directly with the hotel',
+    '*Estimated total:* To be confirmed by the hotel',
+    '*Hotel address:* Behind Cannaland Ark, 7 Acres, Idiroko Road, Ota, Ogun State',
+    '*Special requests:* None'
   ].join('\n');
   assert.equal(message, expected);
 });
 
-test('calendar-day nights cover leap days and quantity controls reset after removal', (t) => {
+test('calendar-day nights handle leap days and quantity controls reset after removal', (t) => {
   const { win, doc } = startApp(t);
   assert.equal(win.nightsBetween('2028-02-28', '2028-03-01'), 2);
   assert.equal(win.nightsBetween('2027-03-13', '2027-03-15'), 2);
   assert.equal(win.nightsBetween('2028-02-30', '2028-03-01'), 0);
-  const room = card(doc, 'standard-classic');
+  const room = card(doc, 'semi-standard');
   room.querySelector('[data-select]').click();
   for (let i = 0; i < 9; i++) room.querySelector('[data-inc]').click();
   assert.equal(room.querySelector('[data-inc]').disabled, true);
@@ -187,7 +203,8 @@ test('calendar-day nights cover leap days and quantity controls reset after remo
 
 test('requires a name, valid email, and phone number', (t) => {
   const { win, doc, opened } = startApp(t);
-  card(doc, 'standard-classic').querySelector('[data-select]').click();
+  card(doc, 'semi-standard').querySelector('[data-select]').click();
+  setStay(win, card(doc, 'semi-standard'), 10, 11);
   submit(win, doc);
   assert.equal(doc.querySelector('#errorName').hidden, false);
   assert.equal(doc.querySelector('#errorEmail').hidden, false);
@@ -205,5 +222,5 @@ test('requires a name, valid email, and phone number', (t) => {
 
   doc.querySelector('#guestPhone').value = '+234 801 234 5678';
   submit(win, doc);
-  assert.match(opened(), /^https:\/\/wa\.me\/13013054910\?text=/);
+  assert.match(opened(), /^https:\/\/wa\.me\/2348084604180\?text=/);
 });
